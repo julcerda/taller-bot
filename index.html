@@ -103,7 +103,7 @@ nav.top ul{list-style:none;margin:0;padding:0 16px;display:flex;gap:4px;overflow
 nav.top a{display:block;padding:13px 10px;white-space:nowrap;color:rgba(255,255,255,.86);text-decoration:none;font-size:.92rem;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-3px}
 nav.top a:hover,nav.top a.on{color:#fff;border-bottom-color:#a9d4ff}
 
-section{padding:46px 0;border-bottom:1px solid var(--line)}
+main>section{padding:46px 0;border-bottom:1px solid var(--line)}
 .lead{font-size:1.08rem;color:var(--ink2);max-width:70ch}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:14px}
@@ -251,8 +251,8 @@ pre.json mark{background:#7f1d1d;color:#fecaca;border-radius:3px}
 .sim label{font-weight:600;display:block;margin-bottom:6px}
 .sim input[type=text],.sim select,.sim textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
 .sim .ejemplos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:.86rem;cursor:pointer}
-.chip:hover{border-color:var(--brand2);color:var(--brand2)}
+.chip:not(#elv-pn *){border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:.86rem;cursor:pointer}
+.chip:not(#elv-pn *):hover{border-color:var(--brand2);color:var(--brand2)}
 .res{margin-top:12px}
 .verdict{border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:12px}
 .verdict.si{background:var(--ok-soft);color:var(--ok)} .verdict.no{background:var(--warn-soft);color:var(--warn)}
@@ -309,6 +309,8 @@ dl.glos dt{font-weight:700;color:var(--brand2)}
 dl.glos dd{margin:4px 0 0;color:var(--ink2);font-size:.95rem}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:600}
+.elvira-demo{margin:18px 0 8px}
+.elvira-nota{font-size:.93rem;max-width:75ch}
 footer{padding:30px 0 50px;color:var(--ink2);font-size:.92rem}
 .pie-org{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-top:4px solid #0a4581;padding:14px 18px;margin-bottom:18px;color:#14213d}
 .pie-org img{height:64px;width:auto;display:block}
@@ -385,6 +387,7 @@ footer{padding:30px 0 50px;color:var(--ink2);font-size:.92rem}
 <nav class="top" aria-label="Secciones del taller">
   <ul>
     <li><a href="#como">Cómo funciona</a></li>
+    <li><a href="#chatbot-real">Chatbot real</a></li>
     <li><a href="#plan">Plan</a></li>
     <li><a href="#antes">Antes de empezar</a></li>
     <li><a href="#pasos">Paso a paso</a></li>
@@ -441,6 +444,139 @@ footer{padding:30px 0 50px;color:var(--ink2);font-size:.92rem}
       <div class="card"><span class="ico" aria-hidden="true">💬</span><h3>3 · Responder</h3><p class="muted">El bot contesta <strong>solo</strong> con esos datos y dice de dónde los ha sacado.</p></div>
       <div class="card"><span class="ico" aria-hidden="true">🎯</span><h3>4 · Entrenar</h3><p class="muted">Le enseñas a reconocer <strong>intenciones</strong> y revisas sus respuestas para que mejore.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ CHATBOT REAL: ELVIRA (Ayuntamiento de Arganda del Rey) ============ -->
+<section id="chatbot-real">
+  <div class="wrap">
+    <span class="tag">Pruébalo</span>
+    <h2>¿Quieres probar cómo funciona un chatbot real?</h2>
+    <p class="lead">Este es el del <strong>Ayuntamiento de Arganda del Rey</strong>. Pregúntale lo que quieras.</p>
+    <div class="elvira-demo">
+<!-- Contenedor A del portal Liferay del Ayuntamiento de Arganda del Rey («¿Qué necesitas?» · Elvira).
+     Copia del que está en la home del portal; data-alinear="no" para que use el ancho de esta columna. -->
+<style>
+#elv-home { --elv-ancho: 1077px; --elv-alto: 160px; --elv-azul: #4aa9db; --elv-marino: #1f2b57; }
+
+#elv-home { position: relative; display: flex; align-items: center; gap: 28px; width: 100%; max-width: var(--elv-ancho); min-height: var(--elv-alto); margin: 28px auto; padding: 24px 34px; background: var(--elv-azul); color: rgb(255, 255, 255); font-family: inherit; box-sizing: border-box; overflow: hidden; border-radius: 2px; }
+
+#elv-home * { box-sizing: border-box; }
+
+#elv-home::after { content: ""; position: absolute; right: -70px; top: -90px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255, 255, 255, 0.09); pointer-events: none; }
+
+#elv-home .elv-b__ico { flex: 0 0 auto; width: 74px; height: 74px; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+#elv-home .elv-b__ico svg { width: 38px; height: 38px; display: block; }
+
+#elv-home .elv-b__lbl { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; line-height: 1.2; max-width: 300px; }
+
+#elv-home .elv-b__tit { white-space: nowrap; font-size: 21px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; margin: 0px; color: rgb(255, 255, 255); }
+
+#elv-home .elv-b__sub { font-size: 14px; font-weight: 500; line-height: 1.35; opacity: 0.95; }
+
+#elv-home .elv-b__f { position: relative; z-index: 1; flex: 1 1 auto; display: flex; min-width: 0px; margin: 0px; }
+
+#elv-home .elv-b__in { flex: 1 1 auto; min-width: 0px; height: 58px; border: 0px; border-radius: 0px; margin: 0px; padding: 0px 20px; background: rgb(255, 255, 255); color: rgb(43, 43, 43); font-family: inherit; font-size: 16px; font-weight: 500; box-shadow: none; appearance: none; }
+
+#elv-home .elv-b__in::placeholder { color: rgb(122, 133, 148); opacity: 1; }
+
+#elv-home .elv-b__in:focus { outline: 3px solid var(--elv-marino); outline-offset: 0px; }
+
+#elv-home .elv-b__bt { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; height: 58px; padding: 0px 28px; border: 0px; border-radius: 0px; margin: 0px; background: var(--elv-marino); color: rgb(255, 255, 255); font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+
+#elv-home .elv-b__bt:hover, #elv-home .elv-b__bt:focus-visible { background: rgb(45, 61, 120); }
+
+#elv-home .elv-b__bt:focus-visible { outline: rgb(255, 255, 255) solid 3px; outline-offset: -6px; }
+
+#elv-home .elv-b__bt svg { width: 10px; height: 14px; }
+
+#elv-home .elv-b__sr { width: 1px; height: 1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; position: absolute !important; }
+
+@media (max-width: 900px) {
+  #elv-home { flex-wrap: wrap; gap: 14px 18px; min-height: 0px; padding: 22px; }
+  #elv-home .elv-b__ico { width: 58px; height: 58px; }
+  #elv-home .elv-b__ico svg { width: 30px; height: 30px; }
+  #elv-home .elv-b__lbl { max-width: none; flex: 1 1 0px; }
+  #elv-home .elv-b__f { flex-basis: 100%; }
+}
+
+@media (max-width: 520px) {
+  #elv-home { margin: 18px 0px; padding: 18px 16px; }
+  #elv-home .elv-b__tit { font-size: 18px; }
+  #elv-home .elv-b__f { flex-direction: column; gap: 8px; }
+  #elv-home .elv-b__in { height: 52px; padding: 0px 14px; }
+  #elv-home .elv-b__bt { height: 50px; justify-content: center; }
+}</style>
+<form action="https://archivo.argandadelrey.es/recursos/CKAN/gestion/abuela/elvira_home.html" data-alinear="no" data-destino="https://archivo.argandadelrey.es/recursos/CKAN/gestion/abuela/elvira_home.html" data-param="q" data-ventana="_blank" id="elv-home" method="get" role="search"><span aria-hidden="true" class="elv-b__ico"><svg viewBox="-0.3 4.8 10.4 10.4"><path d="M9.76518 9.98214C9.76518 7.28274 7.58108 5.0957 4.88654 5.0957C2.192 5.0957 0.19932 7.09721 0.0201754 9.63319C-0.0252244 9.74623 0.0201698 13.7094 0.0201698 13.8397C0.0201698 14.3828 0.459449 14.8226 1.00179 14.8226C1.12695 14.8226 5.2252 14.8895 5.33563 14.8465C7.81912 14.6192 9.76518 12.5279 9.76518 9.98214Z" fill="#fff"></path><circle cx="2.9" cy="10" fill="#4aa9db" r=".72"></circle><circle cx="4.9" cy="10" fill="#4aa9db" r=".72"></circle><circle cx="6.9" cy="10" fill="#4aa9db" r=".72"></circle></svg></span> <span class="elv-b__lbl"><span class="elv-b__tit">¿Qué necesitas?</span><span class="elv-b__sub">Tu asistente municipal. Pregunta con tus palabras y sigue la conversación.</span></span> <span class="elv-b__f"> <label class="elv-b__sr" for="elv-home-q">Escribe tu pregunta para Elvira</label> <input autocomplete="off" class="elv-b__in" enterkeyhint="search" id="elv-home-q" maxlength="400" name="q" placeholder="Ej.: cómo me empadrono, pagar el IBI, recogida de muebles…" type="search"><button class="elv-b__bt" type="submit">Preguntar <svg aria-hidden="true" viewBox="0 0 9 12"><path d="M2 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"></path></svg></button> </span></form>
+<script>
+(function () {
+  var f = document.getElementById('elv-home');
+  if (!f || f.getAttribute('data-elv-ok')) return;
+  f.setAttribute('data-elv-ok', '1');
+
+  /* Bases del portal: las mismas que usa el asistente */
+  var PRE = 'https://archivo.argandadelrey.es/web/ayuntamiento-arganda-del-rey';
+  var PRO = 'https://argandadelrey.es';
+  function base() {
+    var h = location.hostname;
+    if (/^archivo\.argandadelrey\.es$/.test(h)) return PRE;
+    if (/(^|\.)argandadelrey\.es$/.test(h)) return PRO;
+    return PRE;                     /* fuera del portal (pruebas) */
+  }
+  function destino(d) {
+    d = String(d || '').trim();
+    if (!d) return f.getAttribute('action');
+    if (/^https?:\/\//i.test(d)) return d;
+    if (d.indexOf('~/') === 0) return base() + d.slice(1);
+    return d;
+  }
+
+  var param = (f.getAttribute('data-param') || 'q').trim();
+  var input = f.querySelector('input[type=search]');
+  input.name = param;
+  f.action = destino(f.getAttribute('data-destino'));
+  f.target = f.getAttribute('data-ventana') === '_blank' ? '_blank' : '_self';
+
+  /* Igualar ancho y posición con la fila de tarjetas de la home */
+  var ALIN = (f.getAttribute('data-alinear') || '').trim().toLowerCase();
+  function refFila() {
+    if (!ALIN || ALIN === 'no') return null;   /* «no» = ancho de su columna */
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var pe = n.parentElement;
+      if (f.contains(n) || n.nodeValue.toLowerCase().indexOf(ALIN) < 0 || !pe) continue;
+      if (pe.closest('header,nav,footer,[role=navigation]') || !pe.getClientRects().length) continue;   /* menús o elementos ocultos */
+      for (var el = pe; el && el !== document.body; el = el.parentElement) {
+        if (el.contains(f)) break;
+        var rc = el.getBoundingClientRect();
+        if (rc.width >= 700 && rc.height <= 700) return el;
+      }
+    }
+    return null;
+  }
+  function alinear() {
+    f.style.width = ''; f.style.maxWidth = ''; f.style.marginLeft = ''; f.style.marginRight = '';
+    if (window.innerWidth < 900) return;
+    var ref = refFila(); if (!ref) return;
+    var r = ref.getBoundingClientRect(), p = f.parentElement.getBoundingClientRect();
+    if (r.width < 700 || r.width > window.innerWidth) return;
+    f.style.maxWidth = 'none'; f.style.width = r.width + 'px';
+    f.style.marginLeft = (r.left - p.left) + 'px'; f.style.marginRight = '0';
+  }
+  var tAl; function alinearLuego() { clearTimeout(tAl); tAl = setTimeout(alinear, 120); }
+  alinear(); window.addEventListener('load', alinear); window.addEventListener('resize', alinearLuego);
+  setTimeout(alinear, 1500);   /* por si las tarjetas se pintan tarde */
+
+  f.addEventListener('submit', function (e) {
+    var q = input.value.replace(/\s+/g, ' ').trim();
+    if (!q) { e.preventDefault(); input.focus(); return; }
+    input.value = q;
+  });
+})();
+</script><script src="https://archivo.argandadelrey.es/recursos/CKAN/gestion/abuela/elvira_home.js"></script>
+    </div>
+    <p class="muted elvira-nota">Mientras pruebas, fíjate en lo que vas a construir hoy: si entiende lo que pides (la <b>intención</b>), si te responde con información oficial y si te da el <b>enlace a la fuente</b>. Es Elvira, el asistente de la web municipal: no escribas datos personales.</p>
   </div>
 </section>
 
