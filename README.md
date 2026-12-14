@@ -29,7 +29,7 @@ Vas a crear un asistente que responde preguntas sobre los trámites de un ayunta
 1. Entra en **https://aistudio.google.com/apikey** con tu cuenta de Google.
 2. Acepta las condiciones si te las pide.
 3. Pulsa **«Create API key»** (Crear clave de API).
-4. Copia la clave: es un texto largo que empieza por **`AIza…`**. Guárdala en un sitio seguro.
+4. Copia la clave: es un texto largo que empieza por **`AQ.`** (las claves antiguas empezaban por `AIza`). Guárdala en un sitio seguro.
 
 
 > ⚠️ **No compartas tu clave con nadie.** Y no escribas datos personales en el bot: es una práctica y el nivel gratuito de Gemini puede usar lo que envías para mejorar sus modelos.

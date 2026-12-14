@@ -76,12 +76,12 @@ function onOpen() {
 function ponerClave() {
   const ui = SpreadsheetApp.getUi();
   const r = ui.prompt('🔑 Tu clave de Gemini',
-    'Pega aquí la clave que has creado en Google AI Studio (empieza por «AIza…»).\n' +
+    'Pega aquí la clave que has creado en Google AI Studio (empieza por «AQ.» o «AIza»).\n' +
     'Se guarda solo en tu cuenta: no se ve en la hoja.', ui.ButtonSet.OK_CANCEL);
   if (r.getSelectedButton() !== ui.Button.OK) return;
   const clave = r.getResponseText().trim();
-  if (!/^AIza[\w-]{20,}$/.test(clave)) {
-    ui.alert('Esa clave no parece correcta. Debe empezar por «AIza». Vuelve a copiarla de AI Studio.');
+  if (!/^(AIza[\w-]{20,}|AQ\.[\w.-]{20,})$/.test(clave)) {
+    ui.alert('Esa clave no parece correcta. Debe empezar por «AQ.» (claves nuevas) o «AIza» (antiguas). Vuelve a copiarla de AI Studio.');
     return;
   }
   PropertiesService.getUserProperties().setProperty('GEMINI_KEY', clave);
