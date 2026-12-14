@@ -1,6 +1,6 @@
-# 🤖 Cómo crear tu propio chatbot en 60 minutos
+# 🤖 Cómo crear tu propio chatbot en 90 minutos
 
-**Archival Microlearning Bytes** · formación en pequeñas dosis, en 60 minutos · Autor: Julio Cerdá Díaz
+**Archival Microlearning Bytes** · formación en pequeñas dosis, en 90 minutos · Autor: Julio Cerdá Díaz
 
 👉 **Guía completa paso a paso:** https://julcerda.github.io/taller-bot/ (la página de la práctica; su código es [`index.html`](index.html)).
 

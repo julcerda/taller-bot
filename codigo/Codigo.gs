@@ -1,7 +1,7 @@
 /**
  * ============================================================
  *  MI BOT DE SEDE ELECTRÓNICA
- *  Archival Microlearning Bytes · Cómo crear tu propio chatbot en 60 minutos
+ *  Archival Microlearning Bytes · Cómo crear tu propio chatbot en 90 minutos
  *  Autor: Julio Cerdá Díaz
  * ============================================================
  *
