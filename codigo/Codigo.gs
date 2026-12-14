@@ -163,12 +163,46 @@ function leerFuentes() {
         'y el archivo JSON guardado en tu Drive (columna E).\n\nSiguiente: menú 🤖 Mi bot → 3 · Abrir el chat.');
 }
 
-/** Descarga una URL y devuelve solo su texto legible. */
+/** Descarga una URL y devuelve solo su texto legible.
+ *  Si la web no deja entrar a Google (p. ej. «Dirección no disponible»), se la pide a Gemini. */
 function textoDeLaPagina(url) {
-  const r = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true, validateHttpsCertificates: false });
-  if (r.getResponseCode() >= 400) throw new Error('la web respondió ' + r.getResponseCode());
-  const html = r.getContentText();
-  return html
+  let html = '';
+  try {
+    const r = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true, validateHttpsCertificates: false });
+    if (r.getResponseCode() < 400) html = r.getContentText();
+  } catch (e) { html = ''; }
+  const texto = limpiarHTML(html);
+  if (texto.length >= 200) return texto;
+  return textoViaGemini(url);   // plan B: Gemini abre la página por nosotros
+}
+
+/** Plan B: Gemini lee la página con su herramienta «url_context» y nos devuelve el texto. */
+function textoViaGemini(url) {
+  const clave = PropertiesService.getUserProperties().getProperty('GEMINI_KEY');
+  if (!clave) throw new Error('Falta tu clave de Gemini: menú 🤖 Mi bot → 0.');
+  const cuerpo = {
+    contents: [{ parts: [{ text: 'Abre esta página y copia su texto principal tal cual (títulos, descripción, requisitos, plazos, documentación, enlaces). ' +
+      'No resumas ni inventes nada. Si no puedes abrirla, responde solo: NO_DISPONIBLE\n' + url }] }],
+    tools: [{ url_context: {} }], generationConfig: { temperature: 0 } };
+  for (let intento = 1; intento <= 3; intento++) {
+    const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',
+      { method: 'post', contentType: 'application/json', payload: JSON.stringify(cuerpo),
+        headers: { 'x-goog-api-key': clave }, muteHttpExceptions: true });
+    const code = r.getResponseCode();
+    if (code === 429 || code === 503) { Utilities.sleep(5000 * intento); continue; }
+    const j = JSON.parse(r.getContentText());
+    if (code !== 200) throw new Error('Gemini no pudo abrir la página: ' + ((j.error && j.error.message) || code));
+    const partes = (j.candidates && j.candidates[0].content && j.candidates[0].content.parts) || [];
+    const texto = partes.map(p => p.text || '').join(' ').trim();
+    if (!texto || texto.indexOf('NO_DISPONIBLE') >= 0) throw new Error('la web no deja leerla (ni directamente ni con Gemini). Usa el menú 7 para añadirla a mano.');
+    return texto.slice(0, MAX_TEXTO_POR_PAGINA);
+  }
+  throw new Error('Gemini está ocupado. Espera un minuto y vuelve a intentarlo.');
+}
+
+/** Quita del HTML todo lo que no es texto legible. */
+function limpiarHTML(html) {
+  return String(html || '')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<(nav|footer|header)[\s\S]*?<\/\1>/gi, ' ')
