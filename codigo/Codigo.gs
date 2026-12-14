@@ -79,9 +79,10 @@ function ponerClave() {
     'Pega aquí la clave que has creado en Google AI Studio (empieza por «AQ.» o «AIza»).\n' +
     'Se guarda solo en tu cuenta: no se ve en la hoja.', ui.ButtonSet.OK_CANCEL);
   if (r.getSelectedButton() !== ui.Button.OK) return;
-  const clave = r.getResponseText().trim();
-  if (!/^(AIza[\w-]{20,}|AQ\.[\w.-]{20,})$/.test(clave)) {
-    ui.alert('Esa clave no parece correcta. Debe empezar por «AQ.» (claves nuevas) o «AIza» (antiguas). Vuelve a copiarla de AI Studio.');
+  // Limpia espacios, saltos de línea, comillas y caracteres invisibles que se cuelan al copiar
+  const clave = r.getResponseText().replace(/[\s\u200B-\u200D\uFEFF"'«»`]/g, '');
+  if (clave.length < 20) {
+    ui.alert('Esa clave parece incompleta. Vuelve a copiarla entera desde AI Studio (empieza por «AQ.» o por «AIza»).');
     return;
   }
   PropertiesService.getUserProperties().setProperty('GEMINI_KEY', clave);
